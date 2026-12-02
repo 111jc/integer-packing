@@ -1,0 +1,91 @@
+Clean archive verification | 2026-12-02 Asia/Shanghai
+Toolchain pin: leanprover/lean4:v4.19.0
+No .lake cache, precompiled project files, or external Lean packages in the archive.
+
+> verify.cmd  (lean --version; lake build; lake env lean -t 0 Packing.lean; lake env lean --run scripts/Replay.lean)
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+✔ [2/8] Built Packing.Geometry
+✔ [3/8] Built Packing.Density
+✔ [4/8] Built Packing.Interfaces
+✔ [5/8] Built Packing.Critical
+✔ [6/8] Built Packing.IntegerLine
+ℹ [7/8] Built Packing
+info: .\.\.\.\Packing.lean:6:0: 'Packing.difference_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Packing.lean:7:0: 'Packing.legal_iff_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Packing.lean:8:0: 'Packing.gap_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Packing.lean:9:0: 'Packing.two_interval_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Packing.lean:10:0: 'Packing.finite_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Packing.lean:11:0: 'Packing.optimal_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Packing.lean:12:0: 'Packing.bounded_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Packing.lean:13:0: 'Packing.density_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Packing.lean:14:0: 'Packing.cyclic_interface' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Packing.lean:15:0: 'Packing.periodic_interface' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Packing.lean:16:0: 'Packing.critical_circumference' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Packing.lean:17:0: 'Packing.integer_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Packing.lean:18:0: 'Packing.spatial_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Packing.lean:19:0: 'Packing.integer_attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Packing.lean:20:0: 'Packing.integer_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully.
+'Packing.difference_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing.legal_iff_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing.gap_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing.two_interval_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing.finite_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing.optimal_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing.bounded_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing.density_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing.cyclic_interface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing.periodic_interface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing.critical_circumference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing.integer_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing.spatial_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing.integer_attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing.integer_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel replay passed for 401 safe, total project declarations.
+Fresh base: Init and Std. Project axioms: 0. All four selected theorems present.
+exit code: 0
+
+> python scripts/check_packing.py
+h  states  independently computed density
+ 2     34  1/4
+ 3     46  2/11
+ 4     59  1/7
+ 5     73  3/25
+ 6     88  3/29
+ 7    104  1/11
+ 8    121  3/37
+ 9    139  3/41
+10    158  1/15
+11    178  3/49
+12    199  3/53
+L_4(1..18): 10 14 21 28 37 42 52 56 63 70 79 84 94 98 105 112 121 126
+exit code: 0
+
+> python scripts/check_packing.py --certificate
+start 0: [[12, 15, 12, 15, 12, 15], [14, 14, 14, 14, 14, 14], [12, 12, 12, 12, 12, 12], [12, 9, 12, 9, 12, 9], [10, 10, 10, 10, 10, 10], [10, 9, 10, 9, 10, 9]]
+start 1: [[13, 13, 13, 13, 13, 13], [12, 15, 14, 12, 15, 14], [12, 10, 13, 12, 10, 13], [10, 10, 10, 10, 10, 10], [11, 10, 8, 11, 10, 8], [10, 10, 8, 10, 10, 8]]
+start 2: [[15, 15, 15, 15, 15, 15], [17, 16, 14, 17, 16, 14], [12, 15, 14, 12, 15, 14], [12, 12, 12, 12, 12, 12], [12, 10, 13, 12, 10, 13], [12, 10, 12, 12, 10, 12]]
+start 3: [[18, 15, 18, 15, 18, 15], [17, 17, 17, 17, 17, 17], [15, 15, 15, 15, 15, 15], [12, 15, 12, 15, 12, 15], [13, 13, 13, 13, 13, 13], [12, 13, 12, 13, 12, 13]]
+start 4: [[17, 17, 17, 17, 17, 17], [18, 16, 19, 18, 16, 19], [17, 16, 14, 17, 16, 14], [14, 14, 14, 14, 14, 14], [12, 15, 14, 12, 15, 14], [12, 14, 14, 12, 14, 14]]
+start 5: [[18, 17, 18, 17, 18, 17], [19, 17, 19, 19, 17, 19], [17, 17, 15, 17, 17, 15], [14, 15, 14, 15, 14, 15], [13, 15, 15, 13, 15, 15], [12, 15, 14, 13, 14, 15]]
+exit code: 0
+
+15 audited theorem names. All report only the three standard axioms listed above.
+All 216 regenerated certificate entries match the Lean source.
+
+SHA-256 of the verified package inputs
+b96db3d4c7af9ba3ea19bb986be16e5941f81de83ce95ba0f3638ab60a6a26c2  README.md
+55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea  lean-toolchain
+0ef08214b8f097ab02d03f2ade557938a5fce7b33babfa83683c406384959b7c  lakefile.toml
+519ec5e1fb256628477cec3890e08ca73f07186b542875bbd18a566144408d88  lake-manifest.json
+efb1d35151e585cad93de173c8ae8b8173dcd459115817f3002c84f875b2d39c  verify.cmd
+e96d71f131184c9ab3e7c1c931dddf75dcf61721101c0e9ad6f5dad7c05cad87  Packing.lean
+647d18cd8d9f492e5de8764431d34c38d23d732db1daf4c4c10ddc1f726f301f  Packing/Geometry.lean
+854eb48075a7fd49047093d689fb4bbd167cc0882a242f5170775074dcba73c2  Packing/Density.lean
+4b7cb475a79dcf2c0a03d1a3450fe86eb6bda9106be2ca893da5e539dbf41de7  Packing/Interfaces.lean
+cabf959c9ddc13f6073755f519c63879f9493706e6e57f0b729c7e4185e59e34  Packing/Critical.lean
+aeb600f131663cad69686ae2691f66c56d1478b224febbef873145ff97a9ef26  Packing/IntegerLine.lean
+95ed3ba030529c37e1a40a07bee332a56c4d9710bce3e1dee2890ef7f658fc23  scripts/Replay.lean
+d7b162b74718961fa4df547949daa0b14e93bdf78cafbe94905092fdd5597e50  scripts/check_packing.py
+03b708eb3a89c39b86de06f5c09437a0c18d31242bebc3353fbf3638f5d3fdd8  paper/packing.typ
+c92cf33d4fdeb55b68649607b75794e4fbd3a76ae359635a3364e7d6a474142d  output/pdf/packing.pdf

@@ -1,0 +1,5 @@
+Exact densities from the future-cell graph, maximum cycle mean and edge-potential check: 2: 1/4 (34 states), 3: 2/11 (46 states), 4: 1/7 (59 states), 5: 3/25 (73 states), 6: 3/29 (88 states), 7: 1/11 (104 states), 8: 3/37 (121 states), 9: 3/41 (139 states), 10: 1/15 (158 states), 11: 3/49 (178 states), 12: 3/53 (199 states), 13: 1/19 (221 states), 14: 3/61 (244 states), 15: 3/65 (268 states), 16: 1/23 (293 states), 17: 3/73 (319 states), 18: 3/77 (346 states), 19: 1/27 (374 states), 20: 3/85 (403 states), 21: 3/89 (433 states), 22: 1/31 (464 states), 23: 3/97 (496 states), 24: 3/101 (529 states)
+Literal modular tile intersections and exhaustive separator search: 558 prescribed cyclic words with parameters (h=2..10, 1..5 blocks); all minima agree.
+Full ring clique search using only literal translated tiles: L4(1..12)=[10, 14, 21, 28, 37, 42, 52, 56, 63, 70, 79, 84]
+Maximum centers on rings 35, 36, 37: [4, 4, 5]
+Both printed five-center witnesses checked by direct union cardinality (30 distinct residues each).

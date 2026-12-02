@@ -1,0 +1,4 @@
+'PaperAudit.printed_maximum' depends on axioms: [propext, Quot.sound]
+'PaperAudit.exact_four_tile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperAudit.least_five_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperAudit.printed_witness' does not depend on any axioms

@@ -1,0 +1,6 @@
+name = "integer-packing"
+version = "1.0.0"
+defaultTargets = ["Packing"]
+
+[[lean_lib]]
+name = "Packing"

@@ -1,0 +1,67 @@
+$ lean --version
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+exit 0
+
+$ lake build
+✔ [2/8] Built Packing.Geometry
+✔ [3/8] Built Packing.Density
+✔ [4/8] Built Packing.Interfaces
+✔ [5/8] Built Packing.Critical
+✔ [6/8] Built Packing.IntegerLine
+ℹ [7/8] Built Packing
+info: .\.\.\.\Packing.lean:6:0: 'Packing.difference_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Packing.lean:7:0: 'Packing.legal_iff_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Packing.lean:8:0: 'Packing.gap_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Packing.lean:9:0: 'Packing.two_interval_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Packing.lean:10:0: 'Packing.finite_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Packing.lean:11:0: 'Packing.optimal_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Packing.lean:12:0: 'Packing.bounded_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Packing.lean:13:0: 'Packing.density_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Packing.lean:14:0: 'Packing.cyclic_interface' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Packing.lean:15:0: 'Packing.periodic_interface' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Packing.lean:16:0: 'Packing.critical_circumference' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Packing.lean:17:0: 'Packing.integer_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Packing.lean:18:0: 'Packing.spatial_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Packing.lean:19:0: 'Packing.integer_attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Packing.lean:20:0: 'Packing.integer_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully.
+exit 0
+
+$ lake env lean -t 0 Packing.lean
+'Packing.difference_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing.legal_iff_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing.gap_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing.two_interval_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing.finite_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing.optimal_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing.bounded_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing.density_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing.cyclic_interface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing.periodic_interface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing.critical_circumference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing.integer_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing.spatial_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing.integer_attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing.integer_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+
+$ lake env lean --run scripts/Replay.lean
+Kernel replay passed for 401 safe, total project declarations.
+Fresh base: Init and Std. Project axioms: 0. All four selected theorems present.
+exit 0
+
+$ C:\Users\L\AppData\Local\Programs\Python\Python313\python.exe scripts/check_packing.py
+h  states  independently computed density
+ 2     34  1/4
+ 3     46  2/11
+ 4     59  1/7
+ 5     73  3/25
+ 6     88  3/29
+ 7    104  1/11
+ 8    121  3/37
+ 9    139  3/41
+10    158  1/15
+11    178  3/49
+12    199  3/53
+L_4(1..18): 10 14 21 28 37 42 52 56 63 70 79 84 94 98 105 112 121 126
+exit 0

@@ -1,0 +1,9 @@
+[
+  {"args":["lake","build"]},
+  {"args":["lake","env","lean","--trust=0","-DwarningAsError=true","Packing.lean"]},
+  {"args":["lake","env","lean","--trust=0","-DwarningAsError=true","../evidence/PaperClaims.lean"]},
+  {"args":["lake","env","lean","--run","scripts/Replay.lean"]},
+  {"args":["python","scripts/check_packing.py"]},
+  {"args":["python","scripts/check_packing.py","--certificate"]},
+  {"args":["python","../evidence/literal_checks.py"]}
+]
