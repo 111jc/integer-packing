@@ -1,5 +1,7 @@
 # 一族对称整数点集的平移装填密度与临界周期长度
 
+复现包 v1.0.0 已在 Zenodo 归档，版本 DOI 为 `10.5281/zenodo.24741900`。[Zenodo 归档](https://doi.org/10.5281/zenodo.24741900) · [GitHub Release](https://github.com/111jc/integer-packing/releases/tag/v1.0.0)
+
 [中文阅读稿](paper/zh.pdf) · [本次运行日志](review/run.log)
 
 对 h ≥ 2，最大中心密度为 max{2/(3h+2), 3/(4h+5)}。临界参数 h=4 时恰放 5 个中心的最小周长为 37。

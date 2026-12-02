@@ -3,7 +3,8 @@ message: "If you use this proof and reproduction package, please cite the accomp
 type: software
 license: MIT
 title: "一族对称整数点集的平移装填密度与临界周期长度 — proof and reproduction package"
-version: "r2"
+version: "1.0.0"
+doi: "10.5281/zenodo.24741900"
 authors:
   - family-names: "Liang"
     given-names: "Jiacong"
